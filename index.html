@@ -74,7 +74,8 @@
   .card img{
     width:100%;height:calc(100% - 24px);object-fit:cover;display:block;
     border-radius:16px 10px 16px 10px;
-    filter:saturate(1.05) contrast(1.02);
+    background:linear-gradient(160deg,#ffe9f2,#ffd3e4);
+    transition:opacity .3s;
   }
   .card .cap{
     position:absolute;left:0;right:0;bottom:7px;text-align:center;
@@ -571,6 +572,9 @@
   ];
   var stage = document.getElementById('stage');
   var slots = [];
+
+  // 页面一打开就预加载照片，点开时不会空白
+  PHOTOS.forEach(function (p) { var im = new Image(); im.src = p.src; });
   var pos = 0, posTarget = 0, dragging = false, dragMoved = 0, lastX = 0;
   var started = false;
 
